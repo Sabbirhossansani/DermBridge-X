@@ -36,10 +36,10 @@
           vascular-safe optical repair, cross-view missing-modality bridges, and calibrated Dempster-Shafer selective deferral.
         </p>
         <div class="hero-actions">
-          <a class="btn btn-primary" href="#demo">Try Interactive Demo</a>
+          <a class="btn btn-primary" href="#demo">Try Live ZeroGPU Demo</a>
           <a class="btn btn-secondary" href="https://github.com/Sabbirhossansani/DermBridge-X" target="_blank" rel="noopener">GitHub Code</a>
           <a class="btn btn-secondary" href="https://huggingface.co/sani0185/DermBridge-X" target="_blank" rel="noopener">HF Model Weights</a>
-          <a class="btn btn-secondary" href="https://huggingface.co/spaces/sani0185/DermBridge-X" target="_blank" rel="noopener">HF Space</a>
+          <a class="btn btn-secondary" href="https://huggingface.co/spaces/sani0185/DermBridge-X-Demo" target="_blank" rel="noopener">ZeroGPU Space</a>
         </div>
         <div class="kpi-grid">
           <div class="kpi-card"><span class="kpi-val">94.97%</span><span class="kpi-lbl">11-Class Macro-AUROC</span></div>
@@ -204,14 +204,17 @@
 
     <section id="demo" class="section section-alt">
       <div class="container">
-        <h2>Interactive Live Demo</h2>
+        <h2>Interactive Live ZeroGPU Demo</h2>
         <p class="section-intro">
-          Explore pre-computed MILK10k example predictions immediately below, or upload your own clinical and/or dermoscopic image to run live inference on our public Hugging Face Space (<code>sani0185/DermBridge-X</code>, no API key required).
+          Stored precomputed MILK10k example predictions load immediately below (0 GPU quota used). Click <strong>Run It Live on ZeroGPU</strong> or upload your own clinical and/or dermoscopic image to execute the full neural pipeline on our free Hugging Face ZeroGPU Space (<code>sani0185/DermBridge-X-Demo</code>, no API key required).
         </p>
+        <div id="space-wake-banner" class="status-box" style="margin-bottom:16px;">
+          Free ZeroGPU Space (<code>sani0185/DermBridge-X-Demo</code>) wakes automatically when this section is viewed.
+        </div>
 
         <div class="demo-tabs" role="tablist">
-          <button class="tab-btn active" data-mode="examples" role="tab" aria-selected="true">Instant Stored Examples</button>
-          <button class="tab-btn" data-mode="live" role="tab" aria-selected="false">Live Browser Audit &amp; Gradio Connect</button>
+          <button class="tab-btn active" data-mode="examples" role="tab" aria-selected="true">Instant Stored Examples + Run Live</button>
+          <button class="tab-btn" data-mode="live" role="tab" aria-selected="false">Upload Image(s) — Live ZeroGPU</button>
         </div>
 
         <div id="panel-examples" class="demo-panel">
@@ -230,13 +233,24 @@
                 </figure>
               </div>
               <p id="ex-meta" class="meta-line"></p>
-              <button id="ex-run-live-btn" class="btn btn-primary full-width">Run Optical Audit / Live Pipeline on This Example</button>
+              <button id="ex-run-live-btn" class="btn btn-primary full-width">Run It Live on ZeroGPU (A10G)</button>
+              <div id="ex-live-note" class="status-box" style="margin-top:12px;"></div>
             </div>
             <div class="demo-card">
-              <h3>Frozen Model Output</h3>
+              <h3>Model Output (Stored Instant / Live ZeroGPU)</h3>
               <div id="ex-triage-badge" class="triage-badge"></div>
               <div id="ex-metrics" class="mini-metrics"></div>
               <div id="ex-bars" class="prob-bars"></div>
+              <div class="pair-imgs" style="margin-top:14px;">
+                <figure>
+                  <img id="ex-repaired-img" src="assets/results/example_1_mel_repaired.jpg" alt="DermNorm-Phys repaired preview" />
+                  <figcaption>DermNorm-Phys Repaired</figcaption>
+                </figure>
+                <figure>
+                  <img id="ex-saliency-img" src="assets/results/example_1_mel_saliency.jpg" alt="Spatial saliency overlay" />
+                  <figcaption>Spatial Saliency Overlay</figcaption>
+                </figure>
+              </div>
             </div>
           </div>
         </div>
@@ -280,24 +294,19 @@
                   </select>
                 </label>
               </div>
-              <label class="field">
-                <span>Optional Live Gradio URL (e.g. Free Google Colab <code>*.gradio.live</code> or Space ID)</span>
-                <input id="inp-endpoint" type="text" placeholder="Leave blank for instant in-browser DermNorm-Phys optical audit" />
-              </label>
               <label class="checkbox-field">
                 <input id="inp-xai" type="checkbox" checked />
-                <span>Generate Spatial Saliency Overlay</span>
+                <span>Generate ConvNeXt-V2 Eigen-CAM Spatial Saliency Overlay</span>
               </label>
-              <button id="live-submit" type="submit" class="btn btn-primary full-width">Run DermBridge-X Analysis</button>
+              <button id="live-submit" type="submit" class="btn btn-primary full-width">Run Live Prediction on ZeroGPU (A10G)</button>
               <p class="small-note">
-                Want the full 11-class <code>DermFM-Zero + ConvNeXt-V2</code> neural pipeline for free?
-                <a href="https://colab.research.google.com/github/Sabbirhossansani/DermBridge-X/blob/main/space/DermBridge_X_Colab_Demo.ipynb" target="_blank" rel="noopener">Launch free Google Colab T4 Demo →</a>
+                Runs on free Hugging Face ZeroGPU (<code>sani0185/DermBridge-X-Demo</code>). Sleeping Spaces take 1–2 minutes to wake on the first call.
               </p>
             </form>
 
             <div class="demo-card">
-              <h3>Live Analysis Output</h3>
-              <div id="live-status" class="status-box">Select an image and click <strong>Run DermBridge-X Analysis</strong>, or click <strong>Run Optical Audit</strong> in the Instant Examples tab.</div>
+              <h3>Live ZeroGPU Response</h3>
+              <div id="live-status" class="status-box">Choose a clinical and/or dermoscopic image on the left and click <strong>Run Live Prediction on ZeroGPU</strong>.</div>
               <div id="live-results" class="hidden">
                 <div id="live-triage-badge" class="triage-badge"></div>
                 <div id="live-metrics" class="mini-metrics"></div>
@@ -336,7 +345,7 @@
           <article class="card">
             <h3>Thesis &amp; Contact</h3>
             <p><strong>Sabbir Hossan Sani</strong><br/>Department of Computer Science and Engineering, Daffodil International University<br/>Email: <a href="mailto:sani2305101776@diu.edu.bd">sani2305101776@diu.edu.bd</a></p>
-            <a class="text-link" href="https://huggingface.co/spaces/sani0185/DermBridge-X" target="_blank" rel="noopener">Open Standalone Gradio Space →</a>
+            <a class="text-link" href="https://huggingface.co/spaces/sani0185/DermBridge-X-Demo" target="_blank" rel="noopener">Open Standalone ZeroGPU Space →</a>
           </article>
         </div>
       </div>
