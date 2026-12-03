@@ -550,10 +550,10 @@ def api_predict(
 # Gradio User Interface
 # ---------------------------------------------------------------------------
 DISCLAIMER_HTML = """
-<div style="background:#fff4e5;border:1px solid #f59e0b;border-left:5px solid #d97706;padding:12px 16px;border-radius:8px;color:#78350f;font-size:14px;margin-bottom:12px;">
-  <strong>Research &amp; Educational Prototype Only — Not a Medical Device:</strong>
-  DermBridge-X is a thesis research model and is <strong>NOT</strong> intended for clinical diagnosis, skin cancer screening, or patient care.
-  Uploaded images are processed strictly in memory and are never stored. All example cases are public, de-identified images from <strong>MILK10k (CC BY-NC 4.0)</strong>.
+<div style="background:#fff4e5;border:1px solid #f59e0b;border-left:5px solid #d97706;padding:12px 16px;border-radius:8px;color:#451a03 !important;font-size:14px;line-height:1.5;margin-bottom:12px;">
+  <strong style="color:#451a03 !important;">Research &amp; Educational Prototype Only — Not a Medical Device:</strong>
+  <span style="color:#451a03 !important;">DermBridge-X is a thesis research model and is <strong style="color:#7c2d12 !important;">NOT</strong> intended for clinical diagnosis, skin cancer screening, or patient care.
+  Uploaded images are processed strictly in memory and are never stored. All example cases are public, de-identified images from <strong style="color:#451a03 !important;">MILK10k (CC BY-NC 4.0)</strong>.</span>
 </div>
 """
 
@@ -561,7 +561,7 @@ EXAMPLE_CHOICES = [(f"{ex['title']} ({ex['id']})", ex["id"]) for ex in EXAMPLES_
 
 with gr.Blocks(title="DermBridge-X — ZeroGPU Live Demo", theme=gr.themes.Soft()) as demo:
     gr.Markdown(
-        "# DermBridge-X: Multimodal Evidential Skin Lesion Triage (ZeroGPU)\n"
+        "# DermBridge-X — ZeroGPU Skin Lesion Triage\n"
         "Inspect **instant precomputed results** for public de-identified MILK10k lesions (zero GPU quota) "
         "or click **Run It Live on ZeroGPU** / upload your own clinical & dermoscopic images to execute the "
         "complete `DermNorm-Phys` + `DermFM-Zero` + `ConvNeXt-V2-Base` + 5-Fold `DermBridgeXV2` pipeline on free A10G ZeroGPU."
@@ -581,8 +581,8 @@ with gr.Blocks(title="DermBridge-X — ZeroGPU Live Demo", theme=gr.themes.Soft(
                 ex_live_btn = gr.Button("Run It Live on ZeroGPU (A10G)", variant="primary", scale=1)
 
             with gr.Row():
-                ex_clin_img = gr.Image(type="pil", label="Clinical Close-Up Input", interactive=False)
-                ex_derm_img = gr.Image(type="pil", label="Polarized Dermoscopy Input", interactive=False)
+                ex_clin_img = gr.Image(type="pil", label="Clinical Input", interactive=False)
+                ex_derm_img = gr.Image(type="pil", label="Dermoscopic Input", interactive=False)
 
             with gr.Row():
                 with gr.Column(scale=1):
@@ -590,8 +590,8 @@ with gr.Blocks(title="DermBridge-X — ZeroGPU Live Demo", theme=gr.themes.Soft(
                     ex_summary_out = gr.Markdown()
                     ex_probs_out = gr.Label(num_top_classes=5, label="Stored Top-5 Calibrated Probabilities")
                     with gr.Row():
-                        ex_rep_out = gr.Image(type="pil", label="DermNorm-Phys Repaired", interactive=False)
-                        ex_xai_out = gr.Image(type="pil", label="Spatial Saliency Overlay", interactive=False)
+                        ex_rep_out = gr.Image(type="pil", label="Repaired View", interactive=False)
+                        ex_xai_out = gr.Image(type="pil", label="Saliency Overlay", interactive=False)
                     ex_json_out = gr.Code(language="json", label="Stored Result JSON")
 
                 with gr.Column(scale=1):
@@ -602,8 +602,8 @@ with gr.Blocks(title="DermBridge-X — ZeroGPU Live Demo", theme=gr.themes.Soft(
                     )
                     ex_live_probs = gr.Label(num_top_classes=5, label="Live ZeroGPU Top-5 Probabilities")
                     with gr.Row():
-                        ex_live_rep = gr.Image(type="pil", label="Live DermNorm-Phys Repaired", interactive=False)
-                        ex_live_xai = gr.Image(type="pil", label="Live ConvNeXt-V2 Eigen-CAM", interactive=False)
+                        ex_live_rep = gr.Image(type="pil", label="Live Repaired", interactive=False)
+                        ex_live_xai = gr.Image(type="pil", label="Live Eigen-CAM", interactive=False)
                     ex_live_json = gr.Code(language="json", label="Live ZeroGPU JSON")
 
         with gr.Tab("Upload Your Own Image(s) — Live ZeroGPU"):
