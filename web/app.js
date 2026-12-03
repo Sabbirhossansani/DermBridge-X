@@ -1,5 +1,16 @@
 import { Client } from "https://cdn.jsdelivr.net/npm/@gradio/client@1.14.0/dist/index.min.js";
 
+// Public HF Spaces return wildcard CORS headers without Allow-Credentials.
+// Strip `credentials: "include"` on cross-origin *.hf.space calls so zero-token browser fetches succeed.
+const _origFetch = window.fetch.bind(window);
+window.fetch = (input, init) => {
+  const url = typeof input === "string" ? input : input?.url || "";
+  if (url.includes(".hf.space") || url.includes("huggingface.co/api/spaces")) {
+    return _origFetch(input, { ...init, credentials: "omit" });
+  }
+  return _origFetch(input, init);
+};
+
 const SPACE_ID = "sani0185/DermBridge-X-Demo";
 const SPACE_URL = `https://huggingface.co/spaces/${SPACE_ID}`;
 
@@ -106,7 +117,7 @@ function selectExample(idx) {
 /* ---------- @gradio/client Helper with events: ["data", "status"] ---------- */
 async function getSpaceClient() {
   if (!spaceClientPromise) {
-    spaceClientPromise = Client.connect(SPACE_ID).catch((err) => {
+    spaceClientPromise = Client.connect(SPACE_ID, { events: ["data", "status"] }).catch((err) => {
       spaceClientPromise = null;
       throw err;
     });
@@ -116,7 +127,7 @@ async function getSpaceClient() {
 
 async function submitSpaceEndpoint(endpoint, payload, onStatus) {
   const client = await getSpaceClient();
-  const job = client.submit(endpoint, payload, { events: ["data", "status"] });
+  const job = client.submit(endpoint, payload);
   let finalData = null;
 
   for await (const msg of job) {
