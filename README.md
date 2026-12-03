@@ -44,7 +44,8 @@ DermBridge-X is a multimodal evidential deep learning framework for 11-class ski
 
 - **GitHub Repository:** https://github.com/Sabbirhossansani/DermBridge-X
 - **Frozen Model Weights (Hugging Face Hub):** https://huggingface.co/sani0185/DermBridge-X
-- **Interactive Demo (Hugging Face Spaces):** https://huggingface.co/spaces/sani0185/DermBridge-X
+- **Interactive Demo (Hugging Face Space — Free Static Tier):** https://huggingface.co/spaces/sani0185/DermBridge-X
+- **Full GPU Gradio Demo (Free Google Colab T4):** [Open in Colab](https://colab.research.google.com/github/Sabbirhossansani/DermBridge-X/blob/main/space/DermBridge_X_Colab_Demo.ipynb)
 - **Project Website (Vercel):** *(Updated automatically upon production deploy)*
 
 ---

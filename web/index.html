@@ -211,7 +211,7 @@
 
         <div class="demo-tabs" role="tablist">
           <button class="tab-btn active" data-mode="examples" role="tab" aria-selected="true">Instant Stored Examples</button>
-          <button class="tab-btn" data-mode="live" role="tab" aria-selected="false">Run Live on Hugging Face Space</button>
+          <button class="tab-btn" data-mode="live" role="tab" aria-selected="false">Live Browser Audit &amp; Gradio Connect</button>
         </div>
 
         <div id="panel-examples" class="demo-panel">
@@ -230,7 +230,7 @@
                 </figure>
               </div>
               <p id="ex-meta" class="meta-line"></p>
-              <button id="ex-run-live-btn" class="btn btn-primary full-width">Re-run This Example Live on HF Space</button>
+              <button id="ex-run-live-btn" class="btn btn-primary full-width">Run Optical Audit / Live Pipeline on This Example</button>
             </div>
             <div class="demo-card">
               <h3>Frozen Model Output</h3>
@@ -280,17 +280,24 @@
                   </select>
                 </label>
               </div>
+              <label class="field">
+                <span>Optional Live Gradio URL (e.g. Free Google Colab <code>*.gradio.live</code> or Space ID)</span>
+                <input id="inp-endpoint" type="text" placeholder="Leave blank for instant in-browser DermNorm-Phys optical audit" />
+              </label>
               <label class="checkbox-field">
                 <input id="inp-xai" type="checkbox" checked />
-                <span>Generate Hybrid Spatial Saliency Overlay</span>
+                <span>Generate Spatial Saliency Overlay</span>
               </label>
-              <button id="live-submit" type="submit" class="btn btn-primary full-width">Run Live Prediction on HF Space</button>
-              <p class="small-note">Free CPU Spaces sleep after inactivity; the first call may take ~30–60 seconds to wake up.</p>
+              <button id="live-submit" type="submit" class="btn btn-primary full-width">Run DermBridge-X Analysis</button>
+              <p class="small-note">
+                Want the full 11-class <code>DermFM-Zero + ConvNeXt-V2</code> neural pipeline for free?
+                <a href="https://colab.research.google.com/github/Sabbirhossansani/DermBridge-X/blob/main/space/DermBridge_X_Colab_Demo.ipynb" target="_blank" rel="noopener">Launch free Google Colab T4 Demo →</a>
+              </p>
             </form>
 
             <div class="demo-card">
-              <h3>Live Space Response</h3>
-              <div id="live-status" class="status-box">Select an image and click <strong>Run Live Prediction</strong>, or click <strong>Re-run This Example Live</strong> in the Instant Examples tab.</div>
+              <h3>Live Analysis Output</h3>
+              <div id="live-status" class="status-box">Select an image and click <strong>Run DermBridge-X Analysis</strong>, or click <strong>Run Optical Audit</strong> in the Instant Examples tab.</div>
               <div id="live-results" class="hidden">
                 <div id="live-triage-badge" class="triage-badge"></div>
                 <div id="live-metrics" class="mini-metrics"></div>
