@@ -1,0 +1,44 @@
+# Secrets, API keys, and credentials (NEVER commit)
+.env
+.env.*
+*.env
+*token*.txt
+*key*.txt
+*secret*
+kaggle.json
+.huggingface/
+.vercel/
+
+# Datasets, caches, and heavy checkpoints (weights live on Hugging Face Hub)
+data/
+outputs/
+_staging_weights/
+*.pt
+*.pth
+*.ckpt
+*.bin
+*.safetensors
+*.onnx
+*.npz
+*.npy
+*.h5
+*.zip
+*.tar.gz
+
+# Python / IDE / OS artifacts
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.venv/
+venv/
+dist/
+build/
+*.egg-info/
+.gradio/
+flagged/
+node_modules/
+.DS_Store
+Thumbs.db
