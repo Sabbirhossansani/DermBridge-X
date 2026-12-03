@@ -5,6 +5,7 @@
 [![GitHub](https://img.shields.io/badge/GitHub-DermBridge--X-181717?logo=github)](https://github.com/Sabbirhossansani/DermBridge-X)
 [![Hugging Face Model](https://img.shields.io/badge/HF%20Model-sani0185%2FDermBridge--X-FFD21E?logo=huggingface)](https://huggingface.co/sani0185/DermBridge-X)
 [![Hugging Face Space](https://img.shields.io/badge/Live%20Demo-HF%20Space-0B5FFF?logo=huggingface)](https://huggingface.co/spaces/sani0185/DermBridge-X)
+[![Website](https://img.shields.io/badge/Website-dermbridge--x.vercel.app-000000?logo=vercel)](https://dermbridge-x.vercel.app)
 [![License: MIT / CC BY-NC 4.0](https://img.shields.io/badge/Code-MIT%20%7C%20Weights-CC%20BY--NC%204.0-green)](LICENSE)
 
 > **IMPORTANT — WHAT THIS MODEL MUST NOT BE USED FOR**
@@ -46,7 +47,7 @@ DermBridge-X is a multimodal evidential deep learning framework for 11-class ski
 - **Frozen Model Weights (Hugging Face Hub):** https://huggingface.co/sani0185/DermBridge-X
 - **Interactive Demo (Hugging Face Space — Free Static Tier):** https://huggingface.co/spaces/sani0185/DermBridge-X
 - **Full GPU Gradio Demo (Free Google Colab T4):** [Open in Colab](https://colab.research.google.com/github/Sabbirhossansani/DermBridge-X/blob/main/space/DermBridge_X_Colab_Demo.ipynb)
-- **Project Website (Vercel):** *(Updated automatically upon production deploy)*
+- **Project Website (Vercel):** https://dermbridge-x.vercel.app
 
 ---
 
